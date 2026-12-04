@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T21:38:39.890Z",
+  "generated_at": "2026-12-04T11:07:45.405Z",
   "sources_manifest_ref": "knowledge/rag-sources.yaml",
   "totals": {
     "models": 53,
@@ -166,6 +166,15 @@
     }
   ],
   "models": [
+    {
+      "id": "sapinsapin/whisper-large-v3-pld-ilo-norm-draft",
+      "name": "whisper-large-v3-pld-ilo-norm-draft",
+      "pipeline_tag": "automatic-speech-recognition",
+      "gated": false,
+      "private": false,
+      "lastModified": "2026-12-03T21:31:35.000Z",
+      "license": "mit"
+    },
     {
       "id": "sapinsapin/qwen3vl-balitanlp-news-writer",
       "name": "qwen3vl-balitanlp-news-writer",
@@ -626,22 +635,13 @@
       "license": "mit"
     },
     {
-      "id": "sapinsapin/whisper-large-v3-pld-ilo-norm-draft",
-      "name": "whisper-large-v3-pld-ilo-norm-draft",
+      "id": "sapinsapin/whisper-large-v3-pld-pam-norm-draft",
+      "name": "whisper-large-v3-pld-pam-norm-draft",
       "pipeline_tag": "automatic-speech-recognition",
       "gated": false,
       "private": false,
-      "lastModified": "2026-12-03T21:31:35.000Z",
+      "lastModified": "2026-12-03T22:01:14.000Z",
       "license": "mit"
-    },
-    {
-      "id": "sapinsapin/whisper-large-v3-pld-pam-norm-draft",
-      "name": "whisper-large-v3-pld-pam-norm-draft",
-      "pipeline_tag": null,
-      "gated": false,
-      "private": false,
-      "lastModified": "2026-12-03T19:44:43.000Z",
-      "license": null
     }
   ],
   "spaces": [
