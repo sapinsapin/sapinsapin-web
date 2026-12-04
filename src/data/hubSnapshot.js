@@ -511,6 +511,17 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
+    "name": "whisper-large-v3-pld-ilo-norm-draft",
+    "task": "Speech recognition",
+    "downloads": 0,
+    "likes": 1,
+    "updated": "2026-12-03",
+    "created": "2026-12-03",
+    "base": "sapinsapin/whisper-large-v3-pld-ilo-norm",
+    "data": "sapinsapin/pld",
+    "license": "mit"
+  },
+  {
     "name": "qwen3vl-balitanlp-news-writer",
     "task": null,
     "downloads": 0,
@@ -562,17 +573,6 @@ export const hubModels = [
     "updated": "2026-12-03",
     "created": "2026-12-03",
     "base": "sapinsapin/whisper-large-v3-pld-ceb-norm",
-    "data": "sapinsapin/pld",
-    "license": "mit"
-  },
-  {
-    "name": "whisper-large-v3-pld-ilo-norm-draft",
-    "task": "Speech recognition",
-    "downloads": 0,
-    "likes": 0,
-    "updated": "2026-12-03",
-    "created": "2026-12-03",
-    "base": "sapinsapin/whisper-large-v3-pld-ilo-norm",
     "data": "sapinsapin/pld",
     "license": "mit"
   },
