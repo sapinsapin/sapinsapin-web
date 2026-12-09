@@ -2,12 +2,12 @@
 // Live state of https://huggingface.co/sapinsapin, read from the public Hub API.
 // `downloads` is the Hub's 30-day count, matching the org dashboard Space.
 export const syncedAt = "2026-12-08"
-export const hubTotals = {"models":53,"datasets":11,"modelDownloads":2346,"datasetDownloads":43719}
+export const hubTotals = {"models":53,"datasets":11,"modelDownloads":2322,"datasetDownloads":43712}
 export const hubModels = [
   {
     "name": "gpt-oss-20b-balitanlp-cpt",
     "task": "Text generation",
-    "downloads": 403,
+    "downloads": 401,
     "likes": 1,
     "updated": "2026-11-18",
     "created": "2025-12-19",
@@ -18,7 +18,7 @@ export const hubModels = [
   {
     "name": "kuya-j-gemma4-e2b",
     "task": "Text generation",
-    "downloads": 279,
+    "downloads": 280,
     "likes": 0,
     "updated": "2026-11-27",
     "created": "2026-11-26",
@@ -29,7 +29,7 @@ export const hubModels = [
   {
     "name": "whisper-small-pld-ceb",
     "task": "Speech recognition",
-    "downloads": 244,
+    "downloads": 242,
     "likes": 0,
     "updated": "2026-09-15",
     "created": "2026-08-11",
@@ -40,7 +40,7 @@ export const hubModels = [
   {
     "name": "speecht5_tts-fsc",
     "task": "Text to speech",
-    "downloads": 171,
+    "downloads": 178,
     "likes": 0,
     "updated": "2026-08-07",
     "created": "2026-08-07",
@@ -51,13 +51,24 @@ export const hubModels = [
   {
     "name": "whisper-small-fsc-ONNX",
     "task": "Speech recognition",
-    "downloads": 145,
+    "downloads": 139,
     "likes": 0,
     "updated": "2026-09-12",
     "created": "2026-09-12",
     "base": "sapinsapin/whisper-small-fsc",
     "data": null,
     "license": "mit"
+  },
+  {
+    "name": "orpheus-3b-0.1-pretrained-char-pld-ceb",
+    "task": "Text to speech",
+    "downloads": 94,
+    "likes": 0,
+    "updated": "2026-09-26",
+    "created": "2026-09-21",
+    "base": "unsloth/orpheus-3b-0.1-pretrained",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
   },
   {
     "name": "whisper-small-pld-pam",
@@ -71,37 +82,15 @@ export const hubModels = [
     "license": "apache-2.0"
   },
   {
-    "name": "orpheus-3b-0.1-pretrained-char-pld-ceb",
-    "task": "Text to speech",
-    "downloads": 91,
-    "likes": 0,
-    "updated": "2026-09-26",
-    "created": "2026-09-21",
-    "base": "unsloth/orpheus-3b-0.1-pretrained",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
     "name": "speecht5_tts-fsc-ONNX",
     "task": "Text to speech",
-    "downloads": 83,
+    "downloads": 85,
     "likes": 0,
     "updated": "2026-09-12",
     "created": "2026-09-12",
     "base": "sapinsapin/speecht5_tts-fsc",
     "data": null,
     "license": "mit"
-  },
-  {
-    "name": "whisper-small-pld-war",
-    "task": "Speech recognition",
-    "downloads": 71,
-    "likes": 0,
-    "updated": "2026-09-16",
-    "created": "2026-08-11",
-    "base": "openai/whisper-small",
-    "data": "sapinsapin/pld",
-    "license": "apache-2.0"
   },
   {
     "name": "whisper-small-pld-hil",
@@ -115,9 +104,20 @@ export const hubModels = [
     "license": "apache-2.0"
   },
   {
+    "name": "whisper-small-pld-war",
+    "task": "Speech recognition",
+    "downloads": 66,
+    "likes": 0,
+    "updated": "2026-09-16",
+    "created": "2026-08-11",
+    "base": "openai/whisper-small",
+    "data": "sapinsapin/pld",
+    "license": "apache-2.0"
+  },
+  {
     "name": "whisper-small-pld-fil",
     "task": "Speech recognition",
-    "downloads": 57,
+    "downloads": 55,
     "likes": 0,
     "updated": "2026-09-15",
     "created": "2026-08-11",
@@ -128,7 +128,7 @@ export const hubModels = [
   {
     "name": "whisper-small-fsc",
     "task": "Speech recognition",
-    "downloads": 50,
+    "downloads": 51,
     "likes": 0,
     "updated": "2026-08-08",
     "created": "2026-08-08",
@@ -139,7 +139,7 @@ export const hubModels = [
   {
     "name": "whisper-large-v3-pld-ceb-norm",
     "task": "Speech recognition",
-    "downloads": 49,
+    "downloads": 50,
     "likes": 0,
     "updated": "2026-12-03",
     "created": "2026-09-21",
@@ -159,25 +159,25 @@ export const hubModels = [
     "license": "apache-2.0"
   },
   {
-    "name": "whisper-small-pld-eng",
-    "task": "Speech recognition",
-    "downloads": 35,
-    "likes": 0,
-    "updated": "2026-09-16",
-    "created": "2026-08-11",
-    "base": "openai/whisper-small",
-    "data": "sapinsapin/pld",
-    "license": "apache-2.0"
-  },
-  {
     "name": "gpt-oss-20b-balitanlp-cpt-bf16",
     "task": "Text generation",
-    "downloads": 34,
+    "downloads": 36,
     "likes": 0,
     "updated": "2026-09-26",
     "created": "2026-09-26",
     "base": "sapinsapin/gpt-oss-20b-balitanlp-cpt",
     "data": "LanceBunag/BalitaNLP",
+    "license": "apache-2.0"
+  },
+  {
+    "name": "whisper-small-pld-eng",
+    "task": "Speech recognition",
+    "downloads": 34,
+    "likes": 0,
+    "updated": "2026-09-16",
+    "created": "2026-08-11",
+    "base": "openai/whisper-small",
+    "data": "sapinsapin/pld",
     "license": "apache-2.0"
   },
   {
@@ -194,7 +194,7 @@ export const hubModels = [
   {
     "name": "whisper-large-v3-pld-fil-norm",
     "task": "Speech recognition",
-    "downloads": 32,
+    "downloads": 30,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-22",
@@ -214,24 +214,24 @@ export const hubModels = [
     "license": "mit"
   },
   {
-    "name": "whisper-small-pld-ilo",
-    "task": "Speech recognition",
-    "downloads": 25,
-    "likes": 0,
-    "updated": "2026-09-16",
-    "created": "2026-08-11",
-    "base": "openai/whisper-small",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
     "name": "whisper-large-v3-pld-hil-norm",
     "task": "Speech recognition",
-    "downloads": 25,
+    "downloads": 26,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-22",
     "base": "openai/whisper-large-v3",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
+  },
+  {
+    "name": "whisper-small-pld-ilo",
+    "task": "Speech recognition",
+    "downloads": 24,
+    "likes": 0,
+    "updated": "2026-09-16",
+    "created": "2026-08-11",
+    "base": "openai/whisper-small",
     "data": "sapinsapin/pld",
     "license": "cc-by-nc-4.0"
   },
@@ -249,7 +249,7 @@ export const hubModels = [
   {
     "name": "orpheus-3b-0.1-pretrained-char-pld-pam",
     "task": "Text to speech",
-    "downloads": 23,
+    "downloads": 21,
     "likes": 0,
     "updated": "2026-09-26",
     "created": "2026-09-21",
@@ -258,20 +258,9 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
-    "name": "whisper-small-pld-pag",
-    "task": "Speech recognition",
-    "downloads": 20,
-    "likes": 0,
-    "updated": "2026-09-16",
-    "created": "2026-08-11",
-    "base": "openai/whisper-small",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
     "name": "bikoLLM",
     "task": "Text generation",
-    "downloads": 18,
+    "downloads": 19,
     "likes": 0,
     "updated": "2025-12-28",
     "created": "2025-12-27",
@@ -280,20 +269,20 @@ export const hubModels = [
     "license": "llama3.1"
   },
   {
-    "name": "speecht5_vc-pld",
-    "task": "Audio to audio",
-    "downloads": 18,
+    "name": "whisper-small-pld-pag",
+    "task": "Speech recognition",
+    "downloads": 19,
     "likes": 0,
-    "updated": "2026-08-08",
-    "created": "2026-08-08",
-    "base": "microsoft/speecht5_vc",
+    "updated": "2026-09-16",
+    "created": "2026-08-11",
+    "base": "openai/whisper-small",
     "data": "sapinsapin/pld",
-    "license": "mit"
+    "license": "cc-by-nc-4.0"
   },
   {
     "name": "orpheus-3b-0.1-pretrained-char-pld-fil",
     "task": "Text to speech",
-    "downloads": 16,
+    "downloads": 15,
     "likes": 0,
     "updated": "2026-09-26",
     "created": "2026-09-21",
@@ -302,15 +291,15 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
-    "name": "whisper-small-pld-tsg",
-    "task": "Speech recognition",
-    "downloads": 15,
+    "name": "speecht5_vc-pld",
+    "task": "Audio to audio",
+    "downloads": 14,
     "likes": 0,
-    "updated": "2026-09-16",
-    "created": "2026-08-11",
-    "base": "openai/whisper-small",
+    "updated": "2026-08-08",
+    "created": "2026-08-08",
+    "base": "microsoft/speecht5_vc",
     "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
+    "license": "mit"
   },
   {
     "name": "whisper-large-v3-pld-ilo-norm",
@@ -324,9 +313,31 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
+    "name": "whisper-small-pld-tsg",
+    "task": "Speech recognition",
+    "downloads": 12,
+    "likes": 0,
+    "updated": "2026-09-16",
+    "created": "2026-08-11",
+    "base": "openai/whisper-small",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
+  },
+  {
+    "name": "whisper-large-v3-pld-bcl-norm",
+    "task": "Speech recognition",
+    "downloads": 11,
+    "likes": 0,
+    "updated": "2026-09-22",
+    "created": "2026-09-22",
+    "base": "openai/whisper-large-v3",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
+  },
+  {
     "name": "whisper-large-v3-pld-war-norm",
     "task": "Speech recognition",
-    "downloads": 13,
+    "downloads": 11,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-22",
@@ -337,66 +348,44 @@ export const hubModels = [
   {
     "name": "orpheus-3b-0.1-pretrained-char-pld-eng",
     "task": "Text to speech",
-    "downloads": 11,
-    "likes": 0,
-    "updated": "2026-09-26",
-    "created": "2026-09-21",
-    "base": "unsloth/orpheus-3b-0.1-pretrained",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
-    "name": "whisper-large-v3-pld-bcl-norm",
-    "task": "Speech recognition",
     "downloads": 10,
     "likes": 0,
-    "updated": "2026-09-22",
-    "created": "2026-09-22",
-    "base": "openai/whisper-large-v3",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
-    "name": "orpheus-3b-0.1-pretrained-char-pld-bcl",
-    "task": "Text to speech",
-    "downloads": 9,
-    "likes": 0,
     "updated": "2026-09-26",
     "created": "2026-09-21",
     "base": "unsloth/orpheus-3b-0.1-pretrained",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
-    "name": "orpheus-3b-0.1-pretrained-char-pld-war",
-    "task": "Text to speech",
-    "downloads": 9,
-    "likes": 0,
-    "updated": "2026-09-26",
-    "created": "2026-09-21",
-    "base": "unsloth/orpheus-3b-0.1-pretrained",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
-    "name": "whisper-small-fsc-pld-fil",
-    "task": "Speech recognition",
-    "downloads": 8,
-    "likes": 0,
-    "updated": "2026-09-16",
-    "created": "2026-09-16",
-    "base": "openai/whisper-small",
     "data": "sapinsapin/pld",
     "license": "cc-by-nc-4.0"
   },
   {
     "name": "omniASR_W2V_1B_SSL-ctc-char-pld_pam",
     "task": "Speech recognition",
-    "downloads": 8,
+    "downloads": 9,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-18",
     "base": "ylacombe/omniASR_W2V_1B_SSL",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
+  },
+  {
+    "name": "llama31-8b-balitanlp-cpt",
+    "task": "Text generation",
+    "downloads": 8,
+    "likes": 0,
+    "updated": "2025-12-24",
+    "created": "2025-12-14",
+    "base": "meta-llama/Llama-3.1-8B",
+    "data": "LanceBunag/BalitaNLP",
+    "license": "llama3.1"
+  },
+  {
+    "name": "orpheus-3b-0.1-pretrained-char-pld-bcl",
+    "task": "Text to speech",
+    "downloads": 8,
+    "likes": 0,
+    "updated": "2026-09-26",
+    "created": "2026-09-21",
+    "base": "unsloth/orpheus-3b-0.1-pretrained",
     "data": "sapinsapin/pld",
     "license": "cc-by-nc-4.0"
   },
@@ -434,15 +423,15 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
-    "name": "llama31-8b-balitanlp-cpt",
-    "task": "Text generation",
+    "name": "whisper-small-fsc-pld-fil",
+    "task": "Speech recognition",
     "downloads": 7,
     "likes": 0,
-    "updated": "2025-12-24",
-    "created": "2025-12-14",
-    "base": "meta-llama/Llama-3.1-8B",
-    "data": "LanceBunag/BalitaNLP",
-    "license": "llama3.1"
+    "updated": "2026-09-16",
+    "created": "2026-09-16",
+    "base": "openai/whisper-small",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
   },
   {
     "name": "omniASR_W2V_1B_SSL-ctc-char-pld_ceb",
@@ -458,22 +447,11 @@ export const hubModels = [
   {
     "name": "orpheus-3b-0.1-pretrained-char-pld-ilo",
     "task": "Text to speech",
-    "downloads": 7,
+    "downloads": 6,
     "likes": 0,
     "updated": "2026-09-26",
     "created": "2026-09-21",
     "base": "unsloth/orpheus-3b-0.1-pretrained",
-    "data": "sapinsapin/pld",
-    "license": "cc-by-nc-4.0"
-  },
-  {
-    "name": "whisper-large-v3-pld-pam-norm",
-    "task": "Speech recognition",
-    "downloads": 6,
-    "likes": 0,
-    "updated": "2026-09-22",
-    "created": "2026-09-21",
-    "base": "openai/whisper-large-v3",
     "data": "sapinsapin/pld",
     "license": "cc-by-nc-4.0"
   },
@@ -489,6 +467,17 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
+    "name": "orpheus-3b-0.1-pretrained-char-pld-war",
+    "task": "Text to speech",
+    "downloads": 5,
+    "likes": 0,
+    "updated": "2026-09-26",
+    "created": "2026-09-21",
+    "base": "unsloth/orpheus-3b-0.1-pretrained",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
+  },
+  {
     "name": "omniASR_W2V_7B_SSL-ctc-char-pld_ceb",
     "task": "Speech recognition",
     "downloads": 5,
@@ -500,9 +489,20 @@ export const hubModels = [
     "license": "cc-by-nc-4.0"
   },
   {
-    "name": "omniASR_W2V_1B_SSL-ctc-char-pld_pam-norm",
+    "name": "whisper-large-v3-pld-pam-norm",
     "task": "Speech recognition",
     "downloads": 5,
+    "likes": 0,
+    "updated": "2026-09-22",
+    "created": "2026-09-21",
+    "base": "openai/whisper-large-v3",
+    "data": "sapinsapin/pld",
+    "license": "cc-by-nc-4.0"
+  },
+  {
+    "name": "omniASR_W2V_1B_SSL-ctc-char-pld_pam-norm",
+    "task": "Speech recognition",
+    "downloads": 4,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-21",
@@ -513,7 +513,7 @@ export const hubModels = [
   {
     "name": "whisper-large-v3-pld-tsg-norm",
     "task": "Speech recognition",
-    "downloads": 5,
+    "downloads": 4,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-22",
@@ -535,7 +535,7 @@ export const hubModels = [
   {
     "name": "whisper-large-v3-pld-pag-norm",
     "task": "Speech recognition",
-    "downloads": 2,
+    "downloads": 1,
     "likes": 0,
     "updated": "2026-09-22",
     "created": "2026-09-22",
@@ -591,7 +591,7 @@ export const hubModels = [
 export const hubDatasets = [
   {
     "id": "chika",
-    "downloads": 41490,
+    "downloads": 41497,
     "likes": 0,
     "updated": "2026-11-21",
     "created": "2026-11-14",
@@ -600,7 +600,7 @@ export const hubDatasets = [
   },
   {
     "id": "pld",
-    "downloads": 859,
+    "downloads": 853,
     "likes": 0,
     "updated": "2026-09-26",
     "created": "2026-08-08",
@@ -609,7 +609,7 @@ export const hubDatasets = [
   },
   {
     "id": "filipinospeechcorpus",
-    "downloads": 739,
+    "downloads": 765,
     "likes": 3,
     "updated": "2026-08-11",
     "created": "2026-03-21",
@@ -618,7 +618,7 @@ export const hubDatasets = [
   },
   {
     "id": "halo-tgl",
-    "downloads": 202,
+    "downloads": 180,
     "likes": 0,
     "updated": "2026-03-27",
     "created": "2025-12-25",
@@ -627,7 +627,7 @@ export const hubDatasets = [
   },
   {
     "id": "halo-hil",
-    "downloads": 172,
+    "downloads": 163,
     "likes": 0,
     "updated": "2026-09-23",
     "created": "2025-12-28",
@@ -636,7 +636,7 @@ export const hubDatasets = [
   },
   {
     "id": "halo-bcl",
-    "downloads": 77,
+    "downloads": 70,
     "likes": 0,
     "updated": "2026-03-27",
     "created": "2025-12-26",
@@ -644,35 +644,8 @@ export const hubDatasets = [
     "license": null
   },
   {
-    "id": "BantayWika",
-    "downloads": 43,
-    "likes": 0,
-    "updated": "2026-03-14",
-    "created": "2026-03-13",
-    "gated": false,
-    "license": null
-  },
-  {
-    "id": "kumu-livestream-segmented",
-    "downloads": 39,
-    "likes": 0,
-    "updated": "2026-08-11",
-    "created": "2026-08-06",
-    "gated": true,
-    "license": null
-  },
-  {
-    "id": "kumu-livestream-raw",
-    "downloads": 39,
-    "likes": 0,
-    "updated": "2026-09-12",
-    "created": "2026-08-11",
-    "gated": true,
-    "license": null
-  },
-  {
     "id": "kuya-j-distill",
-    "downloads": 39,
+    "downloads": 47,
     "likes": 0,
     "updated": "2026-11-26",
     "created": "2026-11-18",
@@ -680,8 +653,35 @@ export const hubDatasets = [
     "license": "cc-by-4.0"
   },
   {
+    "id": "BantayWika",
+    "downloads": 41,
+    "likes": 0,
+    "updated": "2026-03-14",
+    "created": "2026-03-13",
+    "gated": false,
+    "license": null
+  },
+  {
+    "id": "kumu-livestream-raw",
+    "downloads": 38,
+    "likes": 0,
+    "updated": "2026-09-12",
+    "created": "2026-08-11",
+    "gated": true,
+    "license": null
+  },
+  {
+    "id": "kumu-livestream-segmented",
+    "downloads": 37,
+    "likes": 0,
+    "updated": "2026-08-11",
+    "created": "2026-08-06",
+    "gated": true,
+    "license": null
+  },
+  {
     "id": "halohalo",
-    "downloads": 20,
+    "downloads": 21,
     "likes": 0,
     "updated": "2026-03-28",
     "created": "2026-03-28",
