@@ -1,6 +1,6 @@
 # SapinSapin web: agent reference
 
-The full guide that used to be `CLAUDE.md`, moved here verbatim on 2026-12-18 so `CLAUDE.md` stays short. Read the section for an area before changing it. `AGENTS.md` is an older near-copy of this text for Codex.
+The full guide that used to be `CLAUDE.md`, moved here verbatim on 2026-12-18 so the guide every agent loads stays short. That short guide is now `AGENTS.md`, which `CLAUDE.md` imports. Read the section for an area before changing it.
 
 ## What this is
 
@@ -565,3 +565,91 @@ curl -s -D - -H "Origin: https://sapinsapin-web.vercel.app" \
 Expect `200` + `access-control-allow-origin: https://sapinsapin-web.vercel.app` + a JSON
 body with an `answer` key. Keep the workers.dev origin in the site's CSP `connect-src`
 (check-csp) in step with any origin change here.
+
+---
+
+## Notes that lived only in the old AGENTS.md
+
+On 2026-12-18 the long `AGENTS.md` (a near-copy of this file for Codex) was replaced by the short shared guide. These passages were in it and not here, so they are kept word for word under the section they sat in. The rest of the old file repeated this one; it is in git history before that date.
+
+#### Under "The live demo"
+
+"Ask Sappy" is not a demo capability. The demo is exactly three audio capabilities
+ (synthesize, transcribe, convert voice), and Ask Sappy lives entirely in the floating
+ bottom-right chat that sits on every page. The Worker is why the chat is only partly
+ observable from this repo — the endpoint contract is enforced at call time (any non-`200`
+ or malformed body becomes a "could not be answered" bubble, never a thrown border-radius).
+ The chat pins Filipino: the voice input is transcribed with whisper-small (the cheapest
+ warm model), and only the Worker's live `meta` (tuned languages + TTS model id) decides
+ what happens next. A question from a language outside `meta.languages` fails in `meta`'s
+ own plain text rather than being guessed from the repo contents — never fill that in from
+ the model table.
+
+#### Under "The floating chat ("Ask Sappy")"
+
+ **The card has two sizes, and the second one is not the default.** Opening gives the
+ compact corner card (22rem, capped at `min(63vh, 30rem)`, floating over the page at the
+ launcher's z-index). A toggle beside the close button promotes it to a full-height right
+ rail — flush with the viewport's top, right and bottom edges, `z-index: 55`, above the
+ sticky nav — and `ChatWidget` sets `body[data-chat-rail]` while it is up, which is what
+ slides the page left by `--sappy-rail` on viewports ≥1280px and hides the back-to-top
+ control. Two things there are load-bearing and easy to undo:
+
+ - **The unlayered touch block must exclude the rail.** `.chat-root` gets its corner insets
+   from `@media (pointer: coarse)`-adjacent rules near the bottom of `index.css`, and
+   unlayered declarations beat layered ones no matter the specificity — so a plain
+   `.chat-root { right: …; bottom: … }` there silently overrides the rail's own
+   `inset-block: 0; right: 0` and floats the panel 17.6–28px off two edges. It is written
+   `.chat-root:not([data-rail='true'])` for exactly that reason.
+ - **`data-rail` and the body flag mean different things.** `data-rail` is this widget's
+   own layout switch; `data-chat-rail` on `<body>` is the page-wide signal CSS reacts to.
+   The compact card sets neither, so it never moves the page and never hides the
+   back-to-top. `close()` clears both, so the next open starts in the corner.
+
+ - **The header is the tightest row in the card, in both sizes.** A 2rem
+   avatar, the kicker, the meta line and — since the rail toggle landed — two
+   32px controls share one 45px-tall band, and the meta line already wraps to
+   two lines at every width. The `BETA` label after "Ask Sappy" is sized and
+   tracked to disappear into that row rather than push it: 8px caps on the
+   kicker's baseline, and `rgb(var(--c-ink) / .62)` because .38 measures
+   2.46:1 on the light card and an 8px label is text, not decoration. Lower
+   it and it stops being readable; the minimalism has to come from the size.
+
+ The message list needs `align-content: start` on `.chat-history` and must keep it. The
+ history is a grid, and a grid's `align-content: normal` is `stretch` — which is invisible
+ in the compact card (its own height is content-driven) and glaring in the rail, where a
+ short conversation leaves the panel hundreds of pixels spare and every bubble inflates to
+ the space it was given. Pack the rows to the top and the rail keeps the height instead.
+
+#### Under "What updates on its own, and what does not"
+
+| If the Worker changes… | The site… |
+|---|---|
+| a **language** is added to `meta.languages` | uses it automatically — the chat follows the Worker's live `meta` |
+| a **language** is removed from `meta.languages` | still offers it until the Worker's `meta` next says otherwise — the chat falls back |
+| the **meta contract** or the `answer` shape changes | the site degrades to bubbles instead of failing — every Worker response is read defensively |
+| the **Worker** returns something that is not a string | substituted with a "could not be answered" bubble, never an exception |
+
+#### Under "The sappy-ai Worker (the floating chat's backend)"
+
+**Web search is switched off, and that is the default, not an omission.**
+`WEB_SEARCH_ENABLED` is unset in production, so a question outside the project is
+answered from a fixed sentence — `mode: "project_only"` — that names the boundary
+instead of failing. Three things about that are easy to undo by accident:
+
+- **The gate is the flag alone; the key is a separate check.** `webSearchEnabled()` decides
+  whether a question may leave the project, and `webSearchReady()` adds the key. They are
+  split because the failures differ: with the switch on and no key, searching is broken
+  *now* and the Worker says so (`web_search_unavailable`) rather than pretending it was
+  never a capability. Collapsing the two makes Sappy claim a search it cannot run.
+- **A missing var is `undefined`, so nothing is on by default.** Adding `WEB_SEARCH_ENABLED`
+  to `wrangler.toml` re-enables Tavily for every general question in one deploy. That is
+  deliberate, and reversible the same way.
+- **`TAVILY_API_KEY` is a third secret, and it is not set.** `wrangler secret list` is the
+  only way to check; nothing in the toml reports it. The search code, its per-isolate
+  budget, and the source-relevance scoring all still exist and are still tested — the tests
+  opt in with `WEB_SEARCH_ENABLED: 'true'` — so re-enabling is a config change, not a
+  rewrite.
+
+Turn the switch on only with a key behind it, and expect the boundary answer to become
+`web_search` in the tests that pin the default.
