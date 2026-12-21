@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T11:07:45.405Z",
+  "generated_at": "2026-12-21T01:23:53.775Z",
   "sources_manifest_ref": "knowledge/rag-sources.yaml",
   "totals": {
-    "models": 53,
+    "models": 54,
     "datasets": 11
   },
   "datasets": [
@@ -166,15 +166,6 @@
     }
   ],
   "models": [
-    {
-      "id": "sapinsapin/whisper-large-v3-pld-ilo-norm-draft",
-      "name": "whisper-large-v3-pld-ilo-norm-draft",
-      "pipeline_tag": "automatic-speech-recognition",
-      "gated": false,
-      "private": false,
-      "lastModified": "2026-12-03T21:31:35.000Z",
-      "license": "mit"
-    },
     {
       "id": "sapinsapin/qwen3vl-balitanlp-news-writer",
       "name": "qwen3vl-balitanlp-news-writer",
@@ -635,6 +626,15 @@
       "license": "mit"
     },
     {
+      "id": "sapinsapin/whisper-large-v3-pld-ilo-norm-draft",
+      "name": "whisper-large-v3-pld-ilo-norm-draft",
+      "pipeline_tag": "automatic-speech-recognition",
+      "gated": false,
+      "private": false,
+      "lastModified": "2026-12-03T21:31:35.000Z",
+      "license": "mit"
+    },
+    {
       "id": "sapinsapin/whisper-large-v3-pld-pam-norm-draft",
       "name": "whisper-large-v3-pld-pam-norm-draft",
       "pipeline_tag": "automatic-speech-recognition",
@@ -642,6 +642,15 @@
       "private": false,
       "lastModified": "2026-12-03T22:01:14.000Z",
       "license": "mit"
+    },
+    {
+      "id": "sapinsapin/spn-ja-whisper-large-v3",
+      "name": "spn-ja-whisper-large-v3",
+      "pipeline_tag": "automatic-speech-recognition",
+      "gated": false,
+      "private": false,
+      "lastModified": "2026-12-19T15:08:36.000Z",
+      "license": "apache-2.0"
     }
   ],
   "spaces": [
