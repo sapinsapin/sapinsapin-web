@@ -314,6 +314,21 @@ first-paint path and a visitor who never scrolls never contacts the Space at all
 (`/_fn*`) is deliberately left unwired — anonymous landing-page traffic would pollute the
 Space's rating store; the "Open in the Space" link is the path for people who want to rate.
 
+### The directory page
+
+`directory/index.html` is a third Vite entry, served at `/directory/`: every model and
+dataset by language, from this org and from outside it. `src/Directory.jsx` is its page
+root and `src/data/directory.js` builds the one list it renders.
+
+- **To track an outside repo, add it to `src/data/externalCatalog.js`.** The sync looks up
+  its downloads, dates, licence and languages from then on (`hubExternal` in the snapshot).
+  A repo that disappears is a warning, never a failed sync.
+- **Languages come from each card's own `language` field**, never from the repo name. A
+  silent card reads "Not stated". `languageSeed.js` only covers the gap until a snapshot
+  that carries `languages` is on `main`; delete it then.
+- **Error rates in `src/data/benchmarks.js` are copied from cards by hand**, with the test
+  set and scoring rule beside them. Do not rank rows from different test sets.
+
 ### The 404 page
 
 `404.html` is a **second Vite entry**, not a client-side route. That is the whole reason it

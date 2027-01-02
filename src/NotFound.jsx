@@ -31,6 +31,11 @@ const destinations = [
     keywords: ['home', 'index', 'start', 'landing', 'main', 'sapinsapin', 'about'],
   },
   {
+    id: 'directory', kind: 'page', title: 'Model and dataset directory', href: '/directory/',
+    blurb: 'Every tracked model and dataset by language, including work published outside the project.',
+    keywords: ['directory', 'tracker', 'catalog', 'catalogue', 'list', 'languages', 'coverage', 'benchmarks', 'word error rate', 'wer', 'pinoy whisper', 'leaderboard', 'compare'],
+  },
+  {
     id: 'demo', kind: 'section', title: 'Live speech demo', href: '/#demo',
     blurb: 'Transcribe, synthesise, and convert voice in ten Philippine languages, straight from the browser.',
     keywords: ['demo', 'try', 'speech', 'asr', 'tts', 'transcribe', 'synthesis', 'voice conversion', 'halohalo', 'dashboard', 'playground', 'inference'],
