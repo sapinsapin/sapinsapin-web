@@ -18,6 +18,10 @@ Every dataset and model is openly published on Hugging Face. Figures on sapinsap
 
 {{MODEL_COUNT}} public models on the Hub, spanning speech recognition (Whisper and OmniASR fine-tunes), text-to-speech (SpeechT5 and Orpheus fine-tunes), voice conversion, language identification (halo-lid, WikaLID), and text generation (Llama 3.1 and gpt-oss-20b continued pretraining on Filipino news, a Qwen-SEA-LION Filipino news writer, and bikoLLM for Bikol). Full catalog: https://huggingface.co/sapinsapin
 
+## Directory
+
+- [Model and dataset directory](https://www.sapinsapin.ai/directory/): every tracked model and dataset by Philippine language, including work published outside SapinSapin AI, with licences and the error rates each card reports
+
 ## Live demo
 
 - [halohalo Space](https://huggingface.co/spaces/sapinsapin/halohalo-dashboard): transcribe, synthesize, and convert voice in Philippine languages, callable directly from the browser

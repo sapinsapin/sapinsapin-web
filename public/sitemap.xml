@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- One entry: this is a single static document. URL fragments (#demo,
+  <!-- One entry per document. URL fragments (#demo,
        #work, …) are never sent to the server, so Google does not — and has
        never, since retiring the old #! AJAX-crawling scheme in 2015 — treated
        them as distinct sitemap entries. Listing them here would just be five
        copies of the same URL. -->
   <url>
     <loc>https://www.sapinsapin.ai/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.sapinsapin.ai/directory/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

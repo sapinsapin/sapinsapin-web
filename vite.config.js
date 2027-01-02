@@ -41,14 +41,16 @@ export default defineConfig({
     // Enable CSS code splitting for better caching
     cssCodeSplit: true,
     rollupOptions: {
-      // Two documents, not one app with a router. The site is static, so the
+      // Three documents, not one app with a router. The site is static, so the
       // 404 has to be a real file: Vercel serves dist/404.html for any address
       // that does not resolve, which keeps both the status code and the
-      // address bar honest. Anything shared between the two — index.css, the
+      // address bar honest. Anything shared between them — index.css, the
       // icons, the theme hook — is hoisted into a common chunk by Rollup.
       input: {
         main: entry('index.html'),
         notFound: entry('404.html'),
+        // dist/directory/index.html, served at /directory/ by any static host.
+        directory: entry('directory/index.html'),
       },
       output: {
         // Optimize chunk splitting — Vite 8+ uses rolldown, which requires

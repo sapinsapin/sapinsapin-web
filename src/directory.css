@@ -1,0 +1,93 @@
+/* The /directory/ page only. Tokens, buttons, chips and panels come from
+   index.css; this file adds the layouts that page alone uses. Unlayered, and
+   imported after index.css, so it wins over the component layer there. */
+.dir-hero { padding-top: 4rem; }
+.dir-hero h1 {
+  max-width: 15ch; font-family: Fraunces, 'Fraunces Fallback', Georgia, serif; font-weight: 500;
+  font-size: clamp(2.5rem, 6vw, 5rem); line-height: .98; letter-spacing: -.055em; color: rgb(var(--c-ink));
+}
+.dir-section { padding-top: 4.5rem; }
+.dir-title {
+  font-family: Fraunces, 'Fraunces Fallback', Georgia, serif; font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; color: rgb(var(--c-ink));
+}
+.dir-copy { margin-top: 1rem; max-width: 42rem; font-size: 1.03rem; line-height: 1.7; color: rgb(var(--c-ink) / .72); }
+
+.dir-coverage { margin-top: 1.5rem; }
+/* Fixed columns: on a phone an auto table grows past the panel, which clips it. */
+.dir-coverage table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9rem; }
+.dir-coverage thead tr > :first-child { width: 34%; }
+.dir-coverage th, .dir-coverage td { padding: .7rem .25rem; border-bottom: 1px solid var(--border-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.dir-coverage tr > :first-child { padding-left: 1rem; text-align: left; }
+.dir-coverage tr > :last-child { padding-right: 1rem; }
+.dir-coverage tbody tr:last-child > * { border-bottom: 0; }
+.dir-coverage thead th { font-size: .72rem; font-weight: 600; line-height: 1.3; color: rgb(var(--c-ink) / .68); vertical-align: bottom; }
+.dir-coverage tbody th { font-weight: 600; color: rgb(var(--c-ink)); }
+.dir-coverage tbody td { color: rgb(var(--c-ink) / .85); }
+.dir-coverage tbody td.is-zero { color: rgb(var(--c-ink) / .6); }
+.dir-coverage td a { text-decoration: underline; text-decoration-color: rgb(var(--c-ink) / .25); text-underline-offset: .2em; }
+.dir-coverage td a:hover { color: rgb(var(--c-ube)); text-decoration-color: currentColor; }
+.dir-coverage button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgb(var(--c-ink) / .25); text-underline-offset: .2em; }
+.dir-coverage button:hover, .dir-coverage .is-active button { color: rgb(var(--c-ube)); }
+.dir-coverage .is-active { background: rgb(var(--c-ube) / .08); }
+
+.dir-controls { display: grid; gap: 1rem; padding: 1.5rem; }
+.dir-controls label { display: grid; gap: .4rem; min-width: 0; font-size: .78rem; font-weight: 600; color: rgb(var(--c-ink) / .72); }
+.dir-controls input, .dir-controls select {
+  width: 100%; min-height: 2.75rem; padding: .5rem .8rem; border: 1px solid var(--border-strong); border-radius: .7rem;
+  background: rgb(var(--c-paper)); color: rgb(var(--c-ink)); font: inherit; font-size: 1rem; font-weight: 400;
+}
+.dir-controls input::placeholder { color: rgb(var(--c-ink) / .6); }
+
+.dir-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-soft); }
+.dir-entry { display: grid; gap: 1rem; padding: 1.5rem; border-bottom: 1px solid var(--border-soft); }
+.dir-entry > * { min-width: 0; }
+.dir-entry-tags { display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+.dir-entry-tags span { border-radius: 999px; padding: .2rem .55rem; background: rgb(var(--c-ink) / .07); font-size: .75rem; font-weight: 600; color: rgb(var(--c-ink) / .75); }
+.dir-entry-tags .is-community { background: rgb(var(--c-ube) / .14); color: rgb(var(--c-ube)); }
+.dir-entry-tags .is-new { background: rgb(var(--c-pandan) / .16); color: rgb(var(--c-pandan)); }
+.dir-entry h3 { margin-top: .6rem; font-size: 1.02rem; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; overflow-wrap: anywhere; color: rgb(var(--c-ink)); }
+.dir-entry h3 a:hover { color: rgb(var(--c-ube)); }
+.dir-entry h3 svg { display: inline; vertical-align: -.15em; }
+.dir-entry-by, .dir-entry-stats { font-size: .82rem; line-height: 1.6; color: rgb(var(--c-ink) / .68); }
+.dir-entry-by { margin-top: .2rem; }
+.dir-entry-note { margin-top: .6rem; max-width: 38rem; font-size: .88rem; line-height: 1.6; color: rgb(var(--c-ink) / .75); }
+.dir-entry-stats b { font-variant-numeric: tabular-nums; color: rgb(var(--c-ink)); }
+.dir-entry dl { display: grid; align-content: start; gap: .35rem; margin: 0; font-size: .82rem; line-height: 1.5; }
+.dir-entry dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; }
+.dir-entry dt { color: rgb(var(--c-ink) / .62); }
+.dir-entry dd { margin: 0; overflow-wrap: anywhere; color: rgb(var(--c-ink) / .85); }
+.dir-empty { padding: 2.5rem 1.5rem; border-top: 1px solid var(--border-soft); color: rgb(var(--c-ink) / .72); }
+
+.dir-methods { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.dir-methods dl { margin: 0; font-size: .88rem; line-height: 1.65; }
+.dir-methods dt { font-weight: 600; color: rgb(var(--c-ink)); }
+.dir-methods dd { margin: .25rem 0 0; color: rgb(var(--c-ink) / .72); }
+
+@media (max-width: 379px) {
+  .dir-coverage table { font-size: .82rem; }
+  .dir-coverage thead th { font-size: .68rem; letter-spacing: -.02em; }
+  .dir-coverage tr > :first-child { padding-left: .8rem; }
+  .dir-coverage tr > :last-child { padding-right: .8rem; }
+}
+@media (min-width: 640px) {
+  .dir-controls { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); padding-inline: 2rem; }
+  .dir-coverage table { font-size: .95rem; }
+  .dir-coverage tr > :first-child { padding-left: 2rem; }
+  .dir-coverage tr > :last-child { padding-right: 2rem; }
+  .dir-entry, .dir-empty { padding-inline: 2rem; }
+  .dir-methods { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .dir-hero { padding-top: 6rem; }
+  .dir-section { padding-top: 6rem; }
+  .dir-entry { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 11rem; gap: 2.5rem; }
+  .dir-entry-stats { text-align: right; }
+}
+/* A finger needs the whole cell, not the height of one line of text. */
+@media (pointer: coarse) {
+  .dir-coverage th button, .dir-coverage td a { display: inline-flex; align-items: center; min-height: 44px; }
+  .dir-coverage tbody th, .dir-coverage tbody td { padding-block: 0; height: 44px; }
+  .dir-entry h3 a { display: inline-block; min-height: 44px; padding-block: .7rem; }
+  .dir-entry h3 { margin-top: 0; }
+}

@@ -24,7 +24,7 @@ import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 
-const DOCS = ['dist/index.html', 'dist/404.html']
+const DOCS = ['dist/index.html', 'dist/404.html', 'dist/directory/index.html']
 const problems = []
 
 const vercel = JSON.parse(await readFile(resolve('vercel.json'), 'utf8'))

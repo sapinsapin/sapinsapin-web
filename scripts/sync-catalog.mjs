@@ -14,6 +14,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
+import { externalEntries } from '../src/data/externalCatalog.js'
 
 const org = 'sapinsapin'
 const outputPath = resolve('src/data/hubSnapshot.js')
@@ -29,7 +30,7 @@ const expandFields = {
   // someone to hand-edit catalog.js. Without it, every model published after
   // the last edit rendered "Not stated on the Hub" even though its card says.
   models: ['downloads', 'likes', 'lastModified', 'createdAt', 'private', 'gated', 'pipeline_tag', 'cardData'],
-  datasets: ['downloads', 'likes', 'lastModified', 'createdAt', 'private', 'gated', 'tags'],
+  datasets: ['downloads', 'likes', 'lastModified', 'createdAt', 'private', 'gated', 'tags', 'cardData'],
 }
 
 async function listRepos(kind) {
@@ -76,6 +77,14 @@ const firstOf = (value) => {
   return typeof item === 'string' && item.trim() ? item.trim() : null
 }
 
+// Every language the card states, as written. The directory page normalises the
+// codes; a silent card stays null so the page can say "not stated".
+const listOf = (value) => {
+  const items = (Array.isArray(value) ? value : [value])
+    .filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim())
+  return items.length ? items : null
+}
+
 const [models, datasets] = await Promise.all([listRepos('models'), listRepos('datasets')])
 
 const modelRows = models
@@ -89,6 +98,7 @@ const modelRows = models
     base: firstOf(model.cardData?.base_model),
     data: firstOf(model.cardData?.datasets),
     license: firstOf(model.cardData?.license),
+    languages: listOf(model.cardData?.language),
   }))
   .sort((a, b) => b.downloads - a.downloads)
 
@@ -101,8 +111,38 @@ const datasetRows = datasets
     created: day(dataset.createdAt),
     gated: Boolean(dataset.gated),
     license: licenseOf(dataset.tags),
+    languages: listOf(dataset.cardData?.language),
   }))
   .sort((a, b) => b.downloads - a.downloads)
+
+// Repos outside the org that the directory tracks. Someone else can delete or
+// hide theirs at any time, and that must not stop our own catalog refreshing:
+// a failed lookup is reported and left out, and the page falls back to the
+// figures recorded when the entry was added.
+const externalRows = []
+for (const { kind, id } of externalEntries) {
+  const expand = expandFields[`${kind}s`].map((field) => `expand[]=${field}`).join('&')
+  try {
+    const response = await fetch(`https://huggingface.co/api/${kind}s/${id}?${expand}`, { headers: { accept: 'application/json' } })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const repo = await response.json()
+    externalRows.push({
+      id,
+      task: labelTask(repo.pipeline_tag),
+      downloads: repo.downloads ?? 0,
+      likes: repo.likes ?? 0,
+      updated: day(repo.lastModified),
+      created: day(repo.createdAt),
+      gated: Boolean(repo.gated),
+      base: firstOf(repo.cardData?.base_model),
+      data: firstOf(repo.cardData?.datasets),
+      license: firstOf(repo.cardData?.license),
+      languages: listOf(repo.cardData?.language),
+    })
+  } catch (error) {
+    console.warn(`::warning::tracked ${kind} ${id} could not be read (${error.message})`)
+  }
+}
 
 // Guard rail: an empty list from a healthy-looking 200 would otherwise publish
 // a page that says "0 models". The org has never had zero of either.
@@ -124,6 +164,8 @@ export const syncedAt = ${JSON.stringify(new Date().toISOString().slice(0, 10))}
 export const hubTotals = ${JSON.stringify(totals)}
 export const hubModels = ${JSON.stringify(modelRows, null, 2)}
 export const hubDatasets = ${JSON.stringify(datasetRows, null, 2)}
+// Outside repos tracked by the directory; the list is src/data/externalCatalog.js.
+export const hubExternal = ${JSON.stringify(externalRows, null, 2)}
 `
 
 await mkdir(dirname(outputPath), { recursive: true })
@@ -135,7 +177,7 @@ await writeFile(outputPath, file)
 // when only the date moved, so this does not turn into a daily deploy.
 const today = new Date().toISOString().slice(0, 10)
 const sitemap = await readFile(sitemapPath, 'utf8')
-const restamped = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${today}</lastmod>`)
+const restamped = sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`)
 if (restamped !== sitemap) await writeFile(sitemapPath, restamped)
 console.log(
   `synced ${totals.models} models (${totals.modelDownloads.toLocaleString()} dl/30d) · ` +
